@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <!-- Css -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Remix cdn -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Google font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid align-items-center">
+            <div class="d-flex align-items-center w-50">
+                <div class="logo me-3">
+                    <img src="images\Spotify_Primary_Logo_RGB_White.png" alt="spotify-logo" height="30"
+                        data-bs-toggle="tooltip" title="Spotify">
+                </div>
+                <div class="Homeicon me-3">
+                    <div class="icon-circle">
+                        <img src="images\home.png" alt="Home" height="25" width="25" data-bs-toggle="tooltip"
+                            title="Home">
+                    </div>
+                </div>
+
+                <div class="searchbar ms-3  d-flex align-items-center">
+                    <i class="ri-search-line searchicon"></i>
+                    <input type="text" name="searchbar" id="searchbar" placeholder="What do you want to play?"
+                        class="form-control">
+                    <span class="browseicon ms-2" data-bs-toggle="tooltip" title="Browse">|&nbsp;<i
+                            class="ri-archive-line"></i></span>
+                </div>
+            </div>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="nav-list d-flex gap-2 m-0 unorderList">
+                    <li><a href="#">Premium</a></li>
+                    <li><a href="#">Support</a></li>
+                    <li><a href="#">Download</a></li>
+                </ul>
+
+                <span class="devider d-none d-md-inline mx-2">|</span>
+            </div>
+            <ul class="nav-list d-none d-md-flex gap-3 m-0 unorderList1 align-items-center">
+                <li><a href="#"><i class="ri-arrow-down-circle-line"></i>InstallApp</a></li>
+                <li><a href="#">Signup</a></li>
+                <li><button type="button" class="btn loginbtn">Log in</button></li>
+
+            </ul>
+            <!-- humbuger toggle -->
+            <div class="dropdown d-lg-none ms-2">
+                <button class="btn btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                    id="menuDropdown" aria-expanded="false">
+                    <i class="fa fa-bars"></i>
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end  bg-dark text-white" aria-labelledby="menuDropdown">
+                    <li><a class="dropdown-item text-white" href="#">Premium</a></li>
+                    <li><a class="dropdown-item text-white" href="#">Support</a></li>
+                    <li><a class="dropdown-item text-white" href="#">Download</a></li>
+                </ul>
+
+                <span class="devider d-none d-md-inline mx-2">|</span>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- MAIN VIEW (SIDEBAR + CONTENT) -->
+    <main class="mt-1 overflow-hidden">
+        <div class="row g-2" style="margin-left: 2px; margin-right: 2px;">
+
+            <!-- Left Section -->
+            <div class=" col-md-3 mb-3">
+                <div class="sidebar">
+                    <div style="display: flex; justify-content: space-between; height: 3rem; ">
+                        <span class="heading">Your Library</span>
+                        <span class="plusIcon" data-bs-toggle="tooltip" title="Create playlist or folder">+</span>
+                    </div>
+                    <div class="content-card">
+                        <h3>Create your first playlist</h3>
+                        <p>It's easy, we'll help you</p>
+                        <button class="primary-button">Create playlist</button>
+                    </div>
+
+                    <div class="content-card" style="margin-bottom: 33px;">
+                        <h3>Let's find some podcasts to follow</h3>
+                        <p>We'll keep you updated on new episodes</p>
+                        <button class="primary-button">Browse podcasts</button>
+                    </div>
+                    <!-- footer -->
+                    <div class="panel-footer">
+                        <div class="footer-links">
+                            <a href="#">Legal</a>
+                            <a href="#">Safety & Privacy Center</a>
+                            <a href="#">Privacy Policy</a>
+                            <a href="#">Cookies</a>
+                            <a href="#">About Ads</a>
+                            <a href="#">Accessibility</a> <br><br>
+                            <div style="width: 100%;margin-top: -45px;"><a href="#" class="cookies">Cookies</a> </div>
+                        </div>
+
+                        <button class="language-button">
+                            <i class="ri-global-line globe-icon"></i> English
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Main Section-->
+            <div class=" col-md-9">
+                <div class="main-content">
+                    <div>
+                        <h3 class="main-heading">Trending songs</h3>
+                        <!-- Songs -->
+                        <div class="scroll-wrapper position-relative">
+                            <div class="songs-cards d-flex flex-nowrap overflow-auto gap-0">
+                                <div class="song-card">
+                                    <div class="play-button">
+                                        <i class="fa-solid fa-play"></i>
+                                    </div>
+                                    <div><img src="images\Trendingsongs\Chirapunji-Hanan-Shaah.jpg"
+                                            alt="chirapunji cover image"></div>
+
+                                    <div class="card-details">
+                                        <h6 class="title">Chirapunji</h6>
+                                        <p class="m-0 ">
+                                            <span class="singer">Nihal Sadiq</span>,
+                                            <span class="singer">Hanan Shaah</span>
+                                        </p>
+                                    </div>
+                                </div>
+                                <!-- 2 -->
+                                <div class="song-card">
+                                    <div class="play-button">
+                                        <i class="fa-solid fa-play"></i>
+                                    </div>
+                                    <div><img src="images\Trendingsongs\finding her.jpg" alt="finding her cover image">
+                                    </div>
+                                    <div class="card-details">
+                                        <h6 class="title">Finding Her</h6>
+                                        <p class="m-0 ">
+                                            <span class="singer">Kushagra</span>,
+                                            <span class="singer">Bharath,</span>
+                                            <span class="singer">Saaheal</span>
+                                        </p>
+                                    </div>
+                                </div>
+                                <!-- 3 -->
+
+                                <div class="song-card">
+                                    <div class="play-button">
+                                        <i class="fa-solid fa-play"></i>
+                                    </div>
+                                    <div class="image"><img src="images\Trendingsongs\Shaky-Marath.jpg"
+                                            alt="shaky cover image"></div>
+                                    <div class="card-details">
+                                        <h6 class="title">Shaki</h6>
+                                        <p class="m-0 ">
+                                            <span class="singer">Sanju Rathod</span>,
+                                            <span class="singer">G-SPXRK</span>
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- 4 -->
+
+                                <div class="song-card">
+                                    <div class="play-button">
+                                        <i class="fa-solid fa-play"></i>
+                                    </div>
+                                    <div><img src="images\Trendingsongs\sahiba.png" alt="sahiba cover image">
+                                    </div>
+                                    <div class="card-details">
+                                        <h6 class="title">Sahiba</h6>
+                                        <p class="m-0">
+                                            <span class="singer">Aditya Rikhari</span>
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- 5 -->
+                                <div class="song-card">
+                                    <div class="play-button">
+                                        <i class="fa-solid fa-play"></i>
+                                    </div>
+                                    <div><img src="images\Trendingsongs\DHUN.jpg" alt="dhun cover image"></div>
+                                    <div class="card-details">
+                                        <h6 class="title">Dhun(From "Saiyaara")</h6>
+                                        <p class="m-0 ">
+                                            <span class="singer">Mithoon</span>,
+                                            <span class="singer">Arjith Singh</span>
+                                        </p>
+                                    </div>
+                                </div>
+                                <!-- 6 -->
+                                <div class="song-card">
+                                    <div class="play-button">
+                                        <i class="fa-solid fa-play"></i>
+                                    </div>
+                                    <div><img src="images\Trendingsongs\kannod-kannayidam.webp"
+                                            alt="kannod-kannayidam cover image"></div>
+                                    <div class="card-details">
+                                        <h6 class="title">Kannodu-Live</h6>
+                                        <p class="m-0 ">
+                                            <span class="singer">Job Kurian</span>,
+                                            <span class="singer">Mridula Warrier</span>
+                                        </p>
+                                    </div>
+                                </div>
+                                <!-- 7 -->
+                                <div class="song-card">
+                                    <div class="play-button">
+                                        <i class="fa-solid fa-play"></i>
+                                    </div>
+                                    <div><img src="images\Trendingsongs\Hope song.webp" alt="Hope cover image">
+                                    </div>
+                                    <div class="card-details">
+                                        <h6 class="title">Hope Song-From"Sarkeet"</h6>
+                                        <p class="m-0 ">
+                                            <span class="singer">Govind Vasanta</span>,
+                                            <span class="singer">Kapil Kapilan</span>,
+                                            <span class="singer">Anwar Ali</span>
+                                        </p>
+                                    </div>
+                                </div>
+                                <!-- 8 -->
+                                <div class="song-card">
+                                    <div class="play-button">
+                                        <i class="fa-solid fa-play"></i>
+                                    </div>
+                                    <div><img src="images\Trendingsongs\DELKOCHI-Hindi-2025.jpg"
+                                            alt="soneya cover image"></div>
+                                    <div class="card-details">
+                                        <h6 class="title">SONEYA</h6>
+                                        <p class="m-0 ">
+                                            <span class="singer">Dabzee</span>,
+                                            <span class="singer">Rishi Roy</span>,
+                                            <span class="singer">Fathima Jahaan</span>
+                                        </p>
+                                    </div>
+                                </div>
+                                <!-- 9 -->
+                                <div class="song-card">
+                                    <div class="play-button">
+                                        <i class="fa-solid fa-play"></i>
+                                    </div>
+                                    <div><img src="images\Trendingsongs\last Love.jpeg" alt="Last Love cover image">
+                                    </div>
+                                    <div class="card-details">
+                                        <h6 class="title">Last Love</h6>
+                                        <p class="m-0 ">
+                                            <span class="singer">Kushagra</span>,
+                                            <span class="singer">Bharath</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Popular artists -->
+                    <div>
+                        <h3 class="main-heading">Popular Artists</h3>
+                        <div class="scroll-wrapper position-relative">
+                            <div class="artists-cards d-flex flex-nowrap overflow-auto gap-0">
+                                <div class="artist-card">
+                                    <div class="play-button">
+                                        <i class="fa-solid fa-play"></i>
+                                    </div>
+                                    <div><img src="images\singers\pritam.jpeg" alt="singer pritam"></div>
+
+                                    <div class="artist-details">
+                                        <h6 class="title">Pritam</h6>
+                                        <span class="position">Artist</span>
+                                    </div>
+                                </div>
+
+
+                                <!-- 2 -->
+
+                                <div class="artist-card">
+                                    <div class="play-button">
+                                        <i class="fa-solid fa-play"></i>
+                                    </div>
+                                    <div><img src="images\singers\AR rahman.jpeg" alt="singer pritam"></div>
+
+                                    <div class="artist-details">
+                                        <h6 class="title">A.R.Rahman</h6>
+                                        <span class="position">Artist</span>
+                                    </div>
+                                </div>
+
+                                <!-- 3 -->
+
+                                <div class="artist-card">
+                                    <div class="play-button">
+                                        <i class="fa-solid fa-play"></i>
+                                    </div>
+                                    <div><img src="images\singers\arjit sing.jpeg" alt="singer pritam"></div>
+
+                                    <div class="artist-details">
+                                        <h6 class="title">Arjit Singh</h6>
+                                        <span class="position">Artist</span>
+                                    </div>
+                                </div>
+
+                                <!-- 4 -->
+
+                                <div class="artist-card">
+                                    <div class="play-button">
+                                        <i class="fa-solid fa-play"></i>
+                                    </div>
+                                    <div><img src="images\singers\sachin-jigar.jpeg" alt="singer pritam"></div>
+
+                                    <div class="artist-details">
+                                        <h6 class="title">Sachin-Jigar</h6>
+                                        <span class="position">Artist</span>
+                                    </div>
+                                </div>
+
+                                <!-- 5 -->
+
+                                <div class="artist-card">
+                                    <div class="play-button">
+                                        <i class="fa-solid fa-play"></i>
+                                    </div>
+                                    <div><img src="images\singers\atif aslam.jpeg" alt="singer pritam"></div>
+
+                                    <div class="artist-details">
+                                        <h6 class="title">Atif Aslam</h6>
+                                        <span class="position">Artist</span>
+                                    </div>
+                                </div>
+
+                                <!-- 6 -->
+
+                                <div class="artist-card">
+                                    <div class="play-button">
+                                        <i class="fa-solid fa-play"></i>
+                                    </div>
+                                    <div><img src="images\singers\Anirudh.jpeg" alt="singer pritam"></div>
+
+                                    <div class="artist-details">
+                                        <h6 class="title ms-0">Anirudh Ravichandran</h6>
+                                        <span class=" ms-0 position">Artist</span>
+                                    </div>
+                                </div>
+
+                                <!-- 7 -->
+
+
+                                <div class="artist-card">
+                                    <div class="play-button">
+                                        <i class="fa-solid fa-play"></i>
+                                    </div>
+                                    <div><img src="images\singers\udit narayan.jpeg" alt="singer pritam"></div>
+
+                                    <div class="artist-details">
+                                        <h6 class="title">Udit Narayan</h6>
+                                        <span class="position">Artist</span>
+                                    </div>
+                                </div>
+
+                                <!-- 8 -->
+
+                                <div class="artist-card">
+                                    <div class="play-button">
+                                        <i class="fa-solid fa-play"></i>
+                                    </div>
+                                    <div><img src="images\singers\yo yo honey sing.jpeg" alt="singer pritam"></div>
+
+                                    <div class="artist-details">
+                                        <h6 class="title ms-0">Yo Yo Honey Singh</h6>
+                                        <span class="position ms-0">Artist</span>
+                                    </div>
+                                </div>
+
+                                <!-- 9 -->
+
+                                <div class="artist-card">
+                                    <div class="play-button">
+                                        <i class="fa-solid fa-play"></i>
+                                    </div>
+                                    <div><img src="images\singers\shankar-ihsan-loy.jpeg" alt="singer pritam"></div>
+
+                                    <div class="artist-details">
+                                        <h6 class="title ms-0">Shankar-Ehsaan-Loy</h6>
+                                        <span class="position ms-0">Artist</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Popular Albums and singles -->
+                        <div>
+                            <h3 class="main-heading">Popular Albums and Singles</h3>
+                            <div class="scroll-wrapper position-relative">
+                                <div class="artists-cards d-flex flex-nowrap overflow-auto gap-0">
+                                    <!-- 1 -->
+                                    <div class="song-card">
+                                        <div class="play-button">
+                                            <i class="fa-solid fa-play"></i>
+                                        </div>
+                                        <div><img src="images\Trendingsongs\DHUN.jpg" alt="dhun cover image"></div>
+                                        <div class="card-details">
+                                            <h6 class="title">Dhun(From "Saiyaara")</h6>
+                                            <p class="m-0 ">
+                                                <span class="singer">Mithoon</span>,
+                                                <span class="singer">Arjith Singh</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <!-- 2 -->
+                                    <div class="song-card">
+                                        <div class="play-button">
+                                            <i class="fa-solid fa-play"></i>
+                                        </div>
+                                        <div><img src="images\Popular albums\ashiqui2.jpeg" alt="dhun cover image">
+                                        </div>
+                                        <div class="card-details">
+                                            <h6 class="title">ashiqui2</h6>
+                                            <p class="m-0 ">
+                                                <span class="singer">Mithoon</span>,
+                                                <span class="singer">Ankit Tiwari</span>,
+                                                <span class="singer">Gannguli</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <!-- 3 -->
+                                    <div class="song-card">
+                                        <div class="play-button">
+                                            <i class="fa-solid fa-play"></i>
+                                        </div>
+                                        <div><img src="images\Popular albums\hai jawaani.jpg" alt="dhun cover image">
+                                        </div>
+                                        <div class="card-details">
+                                            <h6 class="title">Yeh Jawaani Hai Deewani </h6>
+                                            <p class="m-0 ">
+                                                <span class="singer">Pritam</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <!-- 4 -->
+                                    <div class="song-card">
+                                        <div class="play-button">
+                                            <i class="fa-solid fa-play"></i>
+                                        </div>
+                                        <div><img src="images\Popular albums\Sanam_Teri_Kasam.jpeg"
+                                                alt="dhun cover image"></div>
+                                        <div class="card-details">
+                                            <h6 class="title">Sanam Teri Kasam</h6>
+                                            <p class="m-0 ">
+                                                <span class="singer">Himesh Reshammiya</span>,
+                                                <span class="singer">Sameer Anjaan</span>,
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <!-- 5 -->
+                                    <div class="song-card">
+                                        <div class="play-button">
+                                            <i class="fa-solid fa-play"></i>
+                                        </div>
+                                        <div><img src="images\Popular albums\Raanjihan.jpg" alt="dhun cover image">
+                                        </div>
+                                        <div class="card-details">
+                                            <h6 class="title">Raanjihaan</h6>
+                                            <p class="m-0 ">
+                                                <span class="singer">Sachet-Parampara</span>,
+                                                <span class="singer">Parampara Tandon</span>,
+                                                <span class="singer">Kouser Muneer</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <!-- 6 -->
+                                    <div class="song-card">
+                                        <div class="play-button">
+                                            <i class="fa-solid fa-play"></i>
+                                        </div>
+                                        <div><img src="images\Popular albums\making-memories.webp"
+                                                alt="dhun cover image"></div>
+                                        <div class="card-details">
+                                            <h6 class="title">Making Memories</h6>
+                                            <p class="m-0 ">
+                                                <span class="singer">Karan Aujila</span>,
+                                                <span class="singer">Ikky</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <!-- 7 -->
+                                    <div class="song-card">
+                                        <div class="play-button">
+                                            <i class="fa-solid fa-play"></i>
+                                        </div>
+                                        <div><img src="images\Popular albums\YOUNG goat.jpg" alt="dhun cover image">
+                                        </div>
+                                        <div class="card-details">
+                                            <h6 class="title">Young G.O.A.T</h6>
+                                            <p class="m-0 ">
+                                                <span class="singer">Cheema Y</span>,
+                                                <span class="singer">Gur Sidhu</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <!-- 8 -->
+                                    <div class="song-card">
+                                        <div class="play-button">
+                                            <i class="fa-solid fa-play"></i>
+                                        </div>
+                                        <div><img src="images\Popular albums\sicario.png" alt="dhun cover image"></div>
+                                        <div class="card-details">
+                                            <h6 class="title">Sicario</h6>
+                                            <p class="m-0 ">
+                                                <span class="singer">Shubh</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <!-- 9 -->
+                                    <div class="song-card">
+                                        <div class="play-button">
+                                            <i class="fa-solid fa-play"></i>
+                                        </div>
+                                        <div><img src="images\Popular albums\Moosetape.jpg" alt="dhun cover image">
+                                        </div>
+                                        <div class="card-details">
+                                            <h6 class="title">Moosetape</h6>
+                                            <p class="m-0 ">
+                                                <span class="singer">Sidhu Moose wala</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Indias Beast -->
+                            <div>
+                                <h3 class="main-heading">India's Best</h3>
+                                <div class="scroll-wrapper position-relative">
+                                    <div class="artists-cards d-flex flex-nowrap overflow-auto gap-0">
+                                        <!-- 1 -->
+                                        <div class="song-card">
+                                            <div class="play-button">
+                                                <i class="fa-solid fa-play"></i>
+                                            </div>
+                                            <div><img src="images\Indian Beast\Bollywood central.jpeg"
+                                                    alt="dhun cover image"></div>
+                                            <div class="card-details">
+                                                <p class="m-0 ">
+                                                    Bollywood central , jab baje toh seedha dil ke centre mein lage 🫶🏼
+                                                    Cover - RRKPK
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <!-- 2 -->
+                                        <div class="song-card">
+                                            <div class="play-button">
+                                                <i class="fa-solid fa-play"></i>
+                                            </div>
+                                            <div><img src="images\Indian Beast\i pop icons.jpeg" alt="dhun cover image">
+                                            </div>
+                                            <div class="card-details">
+                                                <p class="m-0 ">
+                                                    Hottest tracks from your favourite I-Pop Icons. Cover- Armaan Malik
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <!-- 3 -->
+                                        <div class="song-card">
+                                            <div class="play-button">
+                                                <i class="fa-solid fa-play"></i>
+                                            </div>
+                                            <div><img src="images\Indian Beast\hot hits.jpeg" alt="dhun cover image">
+                                            </div>
+                                            <div class="card-details">
+                                                <p class="m-0 ">
+                                                    Hottest Hindi music that India is listening to. Cover - Metro... In
+                                                    Dino
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <!-- 4 -->
+                                        <div class="song-card">
+                                            <div class="play-button">
+                                                <i class="fa-solid fa-play"></i>
+                                            </div>
+                                            <div><img src="images\Indian Beast\RAP91.jpeg" alt="dhun cover image"></div>
+                                            <div class="card-details">
+                                                <p class="m-0 ">
+                                                    India's Rap Scene. Cover - Emiway Bantai
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <!-- 5 -->
+                                        <div class="song-card">
+                                            <div class="play-button">
+                                                <i class="fa-solid fa-play"></i>
+                                            </div>
+                                            <div><img src="images\Indian Beast\hot hits punjabi.jpeg"
+                                                    alt="dhun cover image"></div>
+                                            <div class="card-details">
+                                                <p class="m-0 ">
+                                                    Catch the hottest Punjabi tracks. Cover - Sidhu Moose Wala
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <!-- 6 -->
+                                        <div class="song-card">
+                                            <div class="play-button">
+                                                <i class="fa-solid fa-play"></i>
+                                            </div>
+                                            <div><img src="images\Indian Beast\Tollywood pearls.jpeg"
+                                                    alt="dhun cover image"></div>
+                                            <div class="card-details">
+                                                <p class="m-0 ">
+                                                    The finest set of Telugu music from the past 10 years. Cover :
+                                                    Pushpa 2
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <!-- 7 -->
+                                        <div class="song-card">
+                                            <div class="play-button">
+                                                <i class="fa-solid fa-play"></i>
+                                            </div>
+                                            <div><img src="images\Indian Beast\Radar india.jpeg" alt="dhun cover image">
+                                            </div>
+                                            <div class="card-details">
+                                                <p class="m-0 ">
+                                                    Most exciting artists from the Indian Indie scene. Cover: Divyam
+                                                    Sodhi
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <!-- 8 -->
+                                        <div class="song-card">
+                                            <div class="play-button">
+                                                <i class="fa-solid fa-play"></i>
+                                            </div>
+                                            <div><img src="images\Indian Beast\Kollywood cream.jpeg"
+                                                    alt="dhun cover image"></div>
+                                            <div class="card-details">
+                                                <p class="m-0 ">
+                                                    Finest collection of Tamil Music from the past 10 years Cover :
+                                                    Dragon
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <!-- 9 -->
+                                        <div class="song-card">
+                                            <div class="play-button">
+                                                <i class="fa-solid fa-play"></i>
+                                            </div>
+                                            <div><img src="images\Indian Beast\yo hai haryanvi.jpeg"
+                                                    alt="dhun cover image"></div>
+                                            <div class="card-details">
+                                                <p class="m-0 ">
+                                                    Biggest Haryanvi hits from the last 10 years. Cover: Raju Punjabi
+                                                </p>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+
+                                <footer>
+                                    <hr class="horizontalLine">
+
+                                    <div class="d-flex w-20 justify-content-between ms-2">
+                                        <div class="footer"><span class="footer-head">Company</span>
+                                            <li><a href="#">About</a></li>
+                                            <li><a href="#">Jobs</a></li>
+                                            <li><a href="#">For the Record</a></li>
+                                        </div>
+
+                                        <div class="footer"><span class="footer-head">Communities</span>
+                                            <li><a href="#">For Artists</a></li>
+                                            <li><a href="#">Developers</a></li>
+                                            <li><a href="#">Advertising</a></li>
+                                            <li><a href="#">Investors</a></li>
+                                            <li><a href="#">Vendors</a></li>
+                                        </div>
+
+                                        <div class="footer"><span class="footer-head">Useful links</span>
+                                            <li><a href="#">Support</a></li>
+                                            <li><a href="#">Free Mobile App</a></li>
+                                            <li><a href="#">Popular by Country</a></li>
+                                        </div>
+                                        <div class="footer"><span class="footer-head">Spotify Plans</span>
+                                            <li><a href="#">Premium Individual</a></li>
+                                            <li><a href="#">Premium Duo</a></li>
+                                            <li><a href="#">Premium Family</a></li>
+                                            <li><a href="#">Premium Student</a></li>
+                                            <li><a href="#">Spotify Free</a></li>
+                                        </div>
+                                        <div class="footer">
+                                            <i class="ri-instagram-line icon"></i>
+                                            <i class="ri-twitter-fill"></i>
+                                            <i class="ri-facebook-circle-fill"></i>
+                                        </div>
+                                    </div>
+
+                                    <hr class="horizontalLine">
+
+                                    <div class="copyright">
+                                        <span>©2025 Spotify AB</span>
+                                    </div>
+                                </footer>
+
+                            </div>
+
+                        </div>
+                    
+    </main>
+
+    <div class="bottom-section d-flex justify-content-between align-items-center">
+        <div class="">
+               <span>Preview of Spotify</span><br>
+               <p>Sign up to get unlimited songs and podcasts with occassional ads.No credit card needed.</p>      
+        </div>       
+           <div>
+            <button class="btn">Sign up free</button>
+           </div>
+            </div>    
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
